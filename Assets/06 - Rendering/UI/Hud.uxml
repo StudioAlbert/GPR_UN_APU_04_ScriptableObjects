@@ -1,0 +1,43 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="/Assets/06 - Rendering/UI/Hud.uss" />
+
+    <ui:VisualElement name="root" class="root" picking-mode="Ignore">
+
+        <ui:VisualElement name="top" picking-mode="Ignore">
+            <ui:VisualElement name="top-bar" class="bar">
+                <ui:VisualElement class="stat">
+                    <ui:Label text="OR" class="stat__label" />
+                    <ui:Label name="gold" text="0" class="stat__value stat__value--gold" />
+                </ui:VisualElement>
+                <ui:VisualElement class="stat">
+                    <ui:Label text="TEMPS" class="stat__label" />
+                    <ui:Label name="time" text="0" class="stat__value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="stat">
+                    <ui:Label text="DEBOUT" class="stat__label" />
+                    <ui:Label name="standing" text="0" class="stat__value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="stat">
+                    <ui:Label text="DÉTRUITES" class="stat__label" />
+                    <ui:Label name="destroyed" text="0" class="stat__value" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="turrets" class="turrets" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="actions" class="actions">
+            <ui:Button name="shop" text="Boutique" class="button" />
+            <ui:Button name="restart" text="Nouvelle partie" class="button button--quiet" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="over" class="panel hidden">
+            <ui:VisualElement class="panel__card">
+                <ui:Label text="Temps écoulé" class="panel__title" />
+                <ui:Label name="over-line" text="" class="panel__line" />
+                <ui:Button name="over-restart" text="Nouvelle partie" class="button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

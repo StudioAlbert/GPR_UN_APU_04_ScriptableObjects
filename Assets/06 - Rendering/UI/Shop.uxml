@@ -1,0 +1,35 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="/Assets/06 - Rendering/UI/Hud.uss" />
+
+    <ui:VisualElement name="root" class="root">
+
+        <ui:VisualElement name="top-bar" class="bar">
+            <ui:VisualElement class="stat">
+                <ui:Label text="OR" class="stat__label" />
+                <ui:Label name="gold" text="0" class="stat__value stat__value--gold" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat">
+                <ui:Label text="DÉTRUITES" class="stat__label" />
+                <ui:Label name="destroyed" text="0" class="stat__value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat">
+                <ui:Label text="TEMPS" class="stat__label" />
+                <ui:Label name="time" text="0" class="stat__value" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="center">
+            <ui:VisualElement class="panel__card card--shop">
+                <ui:Label text="Boutique" class="panel__title" />
+                <ui:Label name="equipped" text="" class="panel__line" />
+                <ui:Label name="offer" text="" class="panel__line line--offer" />
+                <ui:VisualElement class="actions actions--centered">
+                    <ui:Button name="buy" text="Améliorer" class="button" />
+                    <ui:Button name="back" text="Retour au jeu" class="button button--quiet" />
+                </ui:VisualElement>
+                <ui:Label name="note" text="" class="note" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

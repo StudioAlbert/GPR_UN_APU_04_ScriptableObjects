@@ -1,0 +1,196 @@
+/* Habillage du HUD. Aucune donnée ici : que de la présentation. */
+
+.root {
+    flex-grow: 1;
+    justify-content: space-between;
+    padding: 16px;
+}
+
+/* --- Bandeau du haut --- */
+
+.bar {
+    flex-direction: row;
+    align-self: flex-start;
+    background-color: rgba(12, 16, 26, 0.82);
+    border-radius: 10px;
+    padding: 10px 6px;
+}
+
+.stat {
+    min-width: 96px;
+    padding: 0 14px;
+    align-items: center;
+}
+
+.stat__label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgb(140, 152, 176);
+    -unity-font-style: bold;
+}
+
+.stat__value {
+    font-size: 26px;
+    color: rgb(238, 242, 250);
+    -unity-font-style: bold;
+}
+
+.stat__value--gold {
+    color: rgb(247, 197, 76);
+}
+
+.stat__value--urgent {
+    color: rgb(240, 96, 88);
+}
+
+/* --- Liste des tourelles --- */
+
+.turrets {
+    align-self: flex-start;
+    margin-top: 10px;
+}
+
+.turret {
+    flex-direction: row;
+    align-items: center;
+    background-color: rgba(12, 16, 26, 0.82);
+    border-radius: 8px;
+    padding: 7px 12px;
+    margin-bottom: 5px;
+    min-width: 290px;
+}
+
+.turret__swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 6px;
+    margin-right: 10px;
+}
+
+.turret__name {
+    font-size: 13px;
+    color: rgb(226, 232, 244);
+    -unity-font-style: bold;
+    flex-grow: 1;
+}
+
+.turret__ammo {
+    font-size: 13px;
+    color: rgb(170, 182, 204);
+}
+
+.turret__ammo--reloading {
+    color: rgb(247, 197, 76);
+}
+
+.turret__ammo--broke {
+    color: rgb(240, 96, 88);
+}
+
+/* --- Barre du bas --- */
+
+.actions {
+    flex-direction: row;
+    align-self: flex-start;
+}
+
+.button {
+    font-size: 14px;
+    padding: 9px 18px;
+    margin: 0 8px 0 0;
+    border-radius: 8px;
+    border-width: 0;
+    background-color: rgb(52, 108, 214);
+    color: rgb(244, 247, 252);
+    -unity-font-style: bold;
+}
+
+.button:hover {
+    background-color: rgb(70, 128, 234);
+}
+
+.button:disabled {
+    background-color: rgb(58, 64, 78);
+    color: rgb(126, 134, 150);
+}
+
+.button--quiet {
+    background-color: rgb(46, 53, 68);
+}
+
+.button--quiet:hover {
+    background-color: rgb(62, 70, 88);
+}
+
+/* --- Panneau de fin --- */
+
+.panel {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(8, 10, 18, 0.72);
+}
+
+.panel__card {
+    background-color: rgb(20, 26, 40);
+    border-radius: 14px;
+    padding: 30px 40px;
+    align-items: center;
+}
+
+.panel__title {
+    font-size: 30px;
+    color: rgb(238, 242, 250);
+    -unity-font-style: bold;
+    margin-bottom: 6px;
+}
+
+.panel__line {
+    font-size: 15px;
+    color: rgb(170, 182, 204);
+    margin-bottom: 18px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* --- Boutique --- */
+
+.center {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+.card--shop {
+    width: 540px;
+    max-width: 92%;
+}
+
+.card--shop .panel__line {
+    -unity-text-align: middle-center;
+    white-space: normal;
+    margin-bottom: 10px;
+}
+
+.line--offer {
+    color: rgb(226, 232, 244);
+    margin-bottom: 22px;
+}
+
+.actions--centered {
+    align-self: center;
+}
+
+.note {
+    font-size: 13px;
+    color: rgb(247, 197, 76);
+    margin-top: 14px;
+    min-height: 16px;
+    -unity-text-align: middle-center;
+}
