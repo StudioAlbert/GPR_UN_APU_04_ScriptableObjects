@@ -12,43 +12,43 @@ namespace Turrets
     public class ShopScreen : MonoBehaviour
     {
         [Header("Modèle — les assets partagés")]
-        [SerializeField] private IntVariable gold;
-        [SerializeField] private IntVariable timeLeft;
-        [SerializeField] private TowerIdSet destroyedTowers;
-        [SerializeField] private TurretProfileVariable equipped;
+        [SerializeField] private IntVariable _gold;
+        [SerializeField] private IntVariable _timeLeft;
+        [SerializeField] private TowerIdSet _destroyedTowers;
+        [SerializeField] private TurretProfileVariable _equipped;
 
         [Header("Catalogue")]
         [SerializeField, Tooltip("Les profils dans l'ordre, du niveau 1 au dernier.")]
-        private TurretProfile[] ladder;
+        private TurretProfile[] _ladder;
 
         [Header("Navigation")]
-        [SerializeField] private RunController run;
-        [SerializeField] private string gameSceneName = "Game";
+        [SerializeField] private RunController _run;
+        [SerializeField] private string _gameSceneName = "Game";
 
-        private Label goldLabel;
-        private Label timeLabel;
-        private Label destroyedLabel;
-        private Label equippedLabel;
-        private Label offerLabel;
-        private Label noteLabel;
-        private Button buyButton;
+        private Label _goldLabel;
+        private Label _timeLabel;
+        private Label _destroyedLabel;
+        private Label _equippedLabel;
+        private Label _offerLabel;
+        private Label _noteLabel;
+        private Button _buyButton;
 
         private void OnEnable()
         {
             var root = GetComponent<UIDocument>().rootVisualElement;
 
-            goldLabel = root.Q<Label>("gold");
-            timeLabel = root.Q<Label>("time");
-            destroyedLabel = root.Q<Label>("destroyed");
-            equippedLabel = root.Q<Label>("equipped");
-            offerLabel = root.Q<Label>("offer");
-            noteLabel = root.Q<Label>("note");
+            _goldLabel = root.Q<Label>("gold");
+            _timeLabel = root.Q<Label>("time");
+            _destroyedLabel = root.Q<Label>("destroyed");
+            _equippedLabel = root.Q<Label>("equipped");
+            _offerLabel = root.Q<Label>("offer");
+            _noteLabel = root.Q<Label>("note");
 
-            buyButton = root.Q<Button>("buy");
-            if (buyButton != null) buyButton.clicked += Buy;
+            _buyButton = root.Q<Button>("buy");
+            if (_buyButton != null) _buyButton.clicked += Buy;
 
             var back = root.Q<Button>("back");
-            if (back != null) back.clicked += () => run?.GoToScene(gameSceneName);
+            if (back != null) back.clicked += () => _run?.GoToScene(_gameSceneName);
 
             Refresh();
         }
@@ -58,65 +58,65 @@ namespace Turrets
         {
             get
             {
-                if (ladder == null || equipped == null) return null;
+                if (_ladder == null || _equipped == null) return null;
 
-                var index = System.Array.IndexOf(ladder, equipped.Value);
-                return index >= 0 && index + 1 < ladder.Length ? ladder[index + 1] : null;
+                var index = System.Array.IndexOf(_ladder, _equipped.Value);
+                return index >= 0 && index + 1 < _ladder.Length ? _ladder[index + 1] : null;
             }
         }
 
         private void Buy()
         {
             var next = NextProfile;
-            if (next == null || gold == null) return;
+            if (next == null || _gold == null) return;
 
-            if (!gold.TrySpend(next.UpgradeCost))
+            if (!_gold.TrySpend(next.UpgradeCost))
             {
-                Note($"Il manque {next.UpgradeCost - gold.Value} or.");
+                Note($"Il manque {next.UpgradeCost - _gold.Value} or.");
                 Refresh();
                 return;
             }
-
-            equipped.Value = next;
+ 
+            _equipped.Value = next;
             Note($"{next.DisplayName} équipé.");
             Refresh();
         }
 
         private void Note(string message)
         {
-            if (noteLabel != null) noteLabel.text = message;
+            if (_noteLabel != null) _noteLabel.text = message;
         }
 
         private void Refresh()
         {
-            if (gold != null && goldLabel != null) goldLabel.text = gold.Value.ToString();
-            if (timeLeft != null && timeLabel != null) timeLabel.text = timeLeft.Value.ToString();
-            if (destroyedTowers != null && destroyedLabel != null)
+            if (_gold != null && _goldLabel != null) _goldLabel.text = _gold.Value.ToString();
+            if (_timeLeft != null && _timeLabel != null) _timeLabel.text = _timeLeft.Value.ToString();
+            if (_destroyedTowers != null && _destroyedLabel != null)
             {
-                destroyedLabel.text = destroyedTowers.Count.ToString();
+                _destroyedLabel.text = _destroyedTowers.Count.ToString();
             }
 
-            if (equippedLabel != null && equipped != null && equipped.Value != null)
+            if (_equippedLabel != null && _equipped != null && _equipped.Value != null)
             {
-                var current = equipped.Value;
-                equippedLabel.text =
+                var current = _equipped.Value;
+                _equippedLabel.text =
                     $"Équipé : {current.DisplayName} — {current.Damage} dégâts, " +
-                    $"{current.ShotsPerSecond:0.#} tir/s, chargeur de {current.MagazineSize}.";
+                    $"{current.ShootingRate:0.#} tir/s, chargeur de {current.MagazineSize}.";
             }
 
             var next = NextProfile;
-            if (offerLabel != null)
+            if (_offerLabel != null)
             {
-                offerLabel.text = next != null
+                _offerLabel.text = next != null
                     ? $"À vendre : {next.DisplayName} — {next.Damage} dégâts, " +
-                      $"{next.ShotsPerSecond:0.#} tir/s, chargeur de {next.MagazineSize}. " +
+                      $"{next.ShootingRate:0.#} tir/s, chargeur de {next.MagazineSize}. " +
                       $"Prix : {next.UpgradeCost} or."
                     : "Dernier profil déjà équipé.";
             }
 
-            if (buyButton != null)
+            if (_buyButton != null)
             {
-                buyButton.SetEnabled(next != null && gold != null && gold.Value >= next.UpgradeCost);
+                _buyButton.SetEnabled(next != null && _gold != null && _gold.Value >= next.UpgradeCost);
             }
         }
     }

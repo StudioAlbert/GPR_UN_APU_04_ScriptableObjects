@@ -85,7 +85,7 @@ namespace Turrets
 
                 var swatch = new VisualElement();
                 swatch.AddToClassList("turret__swatch");
-                swatch.style.backgroundColor = turret.Profile.Accent;
+                swatch.style.backgroundColor = turret.Profile.Color;
                 row.Add(swatch);
 
                 var name = new Label(turret.Profile.DisplayName);

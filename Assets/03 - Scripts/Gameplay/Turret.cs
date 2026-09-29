@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,49 +11,58 @@ namespace Turrets
     /// </summary>
     public class Turret : MonoBehaviour
     {
-        [Header("Profil")]
-        [SerializeField, Tooltip("Le profil posé dans l'Inspector.")]
-        private TurretProfile profile;
+        [Header("References")] [SerializeField]
+        MousePointer _mousePointer;
+
+        [Header("Profil")] [SerializeField, Tooltip("Le profil posé dans l'Inspector.")]
+        private TurretProfile _profile;
+
         [SerializeField, Tooltip("Optionnel : si renseigné, le profil acheté en boutique l'emporte.")]
-        private TurretProfileVariable equipped;
+        private TurretProfileVariable _equipped;
 
-        [Header("Données partagées")]
-        [SerializeField, Tooltip("L'or, débité à chaque rechargement.")]
-        private IntVariable gold;
+        [Header("Données partagées")] [SerializeField, Tooltip("L'or, débité à chaque rechargement.")]
+        private IntVariable _gold;
+
         [SerializeField, Tooltip("Le temps restant ; à zéro, la tourelle cesse de tirer.")]
-        private IntVariable timeLeft;
+        private IntVariable _timeLeft;
 
-        [Header("Montage")]
-        [SerializeField, Tooltip("Pivote en lacet vers la souris.")] private Transform head;
-        [SerializeField, Tooltip("Origine et direction du tir.")] private Transform muzzle;
-        [SerializeField] private ParticleSystem muzzleFlash;
-        [SerializeField] private LineRenderer tracer;
+        [Header("Montage")] [SerializeField, Tooltip("Pivote en lacet vers la souris.")]
+        private Transform _head;
 
-        [Header("Réglages de montage")]
-        [SerializeField, Min(1f)] private float turnSpeed = 540f;
-        [SerializeField, Min(0.01f)] private float tracerDuration = 0.05f;
-        [SerializeField] private LayerMask hittable = ~0;
+        [SerializeField, Tooltip("Origine et direction du tir.")]
+        private Transform _muzzle;
 
-        private int ammo;
-        private float shotCooldown;
-        private float reloadLeft;
-        private float tracerLeft;
-        private Camera view;
+        [SerializeField] private ParticleSystem _muzzleFlash;
+        [SerializeField] private LineRenderer _traceLine;
+
+        [Header("Réglages de montage")] [SerializeField, Min(1f)]
+        private float _turnSpeed = 540f;
+
+        [SerializeField, Min(0.01f)] private float _tracerDuration = 0.05f;
+        [SerializeField] private LayerMask _hittable = ~0;
+
+        private int _ammo;
+        private float _shotCooldown;
+        private float _reloadLeft;
+        private float _tracerLeft;
+        private Camera _mainCamera;
+        private Coroutine _startShootCoroutine;
 
         /// <summary>Le profil qui fait foi : celui de la boutique s'il existe, sinon celui de l'Inspector.</summary>
-        public TurretProfile Profile => equipped != null && equipped.Value != null ? equipped.Value : profile;
+        public TurretProfile Profile => _equipped != null && _equipped.Value != null ? _equipped.Value : _profile;
 
-        public int Ammo => ammo;
+        public int Ammo => _ammo;
         public int MagazineSize => Profile != null ? Profile.MagazineSize : 0;
-        public bool IsReloading => reloadLeft > 0f;
+        public bool IsReloading => _reloadLeft > 0f;
+
         /// <summary>Chargeur vide et or insuffisant : la tourelle est muette.</summary>
-        public bool IsOutOfGold => ammo == 0 && !IsReloading && Profile != null
-                                   && gold != null && gold.Value < Profile.ReloadCost;
+        public bool IsOutOfGold => _ammo == 0 && !IsReloading && Profile != null
+                                   && _gold != null && _gold.Value < Profile.ReloadCost;
 
         private void Awake()
         {
-            view = Camera.main;
-            if (tracer != null) tracer.enabled = false;
+            // _mainCamera = Camera.main;
+            if (_traceLine != null) _traceLine.enabled = false;
         }
 
         private void Start()
@@ -63,8 +73,13 @@ namespace Turrets
                 enabled = false;
                 return;
             }
+            else
+            {
+                Debug.Log($"Loading {_profile.DisplayName} Profile in {gameObject.name}");
+            }
 
-            ammo = Profile.MagazineSize;
+            _startShootCoroutine = null;
+            _ammo = Profile.MagazineSize;
             ApplyAccent();
         }
 
@@ -75,56 +90,77 @@ namespace Turrets
 
             if (IsRunOver) return;
 
+            if (_mousePointer.Touched)
+                StartShootCoroutine();
+            else
+                StopShootCoroutine();
+            
             if (IsReloading)
             {
-                reloadLeft -= Time.deltaTime;
-                if (reloadLeft <= 0f) ammo = Profile.MagazineSize;
+                StopShootCoroutine();
+                _reloadLeft -= Time.deltaTime;
+                if (_reloadLeft <= 0f) _ammo = Profile.MagazineSize;
                 return;
             }
 
-            if (ammo == 0)
+            if (_ammo <= 0)
             {
                 TryStartReload();
                 return;
             }
-
-            shotCooldown -= Time.deltaTime;
-            if (shotCooldown <= 0f)
-            {
-                Shoot();
-                shotCooldown = Profile.ShotInterval;
-            }
+            
         }
 
-        private bool IsRunOver => timeLeft != null && timeLeft.Value <= 0;
+        private void StopShootCoroutine()
+        {
+            if(_startShootCoroutine != null)
+            {
+                StopCoroutine(_startShootCoroutine);
+            }
+            _startShootCoroutine = null;
+        }
+
+        private void StartShootCoroutine()
+        {
+            if(_startShootCoroutine  == null) _startShootCoroutine = StartCoroutine(Shoot_CO());
+        }
+
+        private bool IsRunOver => _timeLeft != null && _timeLeft.Value <= 0;
 
         /// <summary>Le pointeur est projeté sur le plan horizontal de la tête.</summary>
         private void AimAtPointer()
         {
-            if (head == null || view == null || Mouse.current == null) return;
+            if (_head == null || _mousePointer == null) return;
+            if (!_mousePointer.Touched) return;
 
-            var ground = new Plane(Vector3.up, head.position);
-            var ray = view.ScreenPointToRay(Mouse.current.position.ReadValue());
-            if (!ground.Raycast(ray, out float distance)) return;
-
-            var flat = ray.GetPoint(distance) - head.position;
+            var flat = _mousePointer.PointerPosition - _head.position;
             flat.y = 0f;
             if (flat.sqrMagnitude < 0.0001f) return;
 
-            head.rotation = Quaternion.RotateTowards(
-                head.rotation, Quaternion.LookRotation(flat), turnSpeed * Time.deltaTime);
+            _head.rotation = Quaternion.RotateTowards(
+                _head.rotation, Quaternion.LookRotation(flat), _turnSpeed * Time.deltaTime);
+        }
+
+        private IEnumerator Shoot_CO()
+        {
+            while (true)
+            {
+                Shoot();
+                Debug.Log("Shooooooooooooooooooooooooooot...................");
+                yield return new WaitForSeconds(Profile.ShotInterval);
+            }
         }
 
         /// <summary>Tir factice : un raycast, un éclair au canon, un trait.</summary>
         private void Shoot()
         {
-            ammo--;
+            _ammo--;
 
-            var origin = muzzle != null ? muzzle.position : transform.position;
-            var direction = muzzle != null ? muzzle.forward : transform.forward;
+            var origin = _muzzle != null ? _muzzle.position : transform.position;
+            var direction = _muzzle != null ? _muzzle.forward : transform.forward;
             var end = origin + direction * Profile.Range;
 
-            if (Physics.Raycast(origin, direction, out var hit, Profile.Range, hittable))
+            if (Physics.Raycast(origin, direction, out var hit, Profile.Range, _hittable))
             {
                 end = hit.point;
 
@@ -135,35 +171,35 @@ namespace Turrets
                 }
             }
 
-            if (muzzleFlash != null) muzzleFlash.Play();
+            if (_muzzleFlash != null) _muzzleFlash.Play();
             ShowTracer(origin, end);
         }
 
         private void TryStartReload()
         {
-            if (gold == null || Profile == null) return;
-            if (!gold.TrySpend(Profile.ReloadCost)) return;   // Pas d'or, pas de munitions.
+            if (_gold == null || Profile == null) return;
+            if (!_gold.TrySpend(Profile.ReloadCost)) return; // Pas d'or, pas de munitions.
 
-            reloadLeft = Profile.ReloadDuration;
+            _reloadLeft = Profile.ReloadDuration;
         }
 
         private void ShowTracer(Vector3 from, Vector3 to)
         {
-            if (tracer == null) return;
+            if (_traceLine == null) return;
 
-            tracer.enabled = true;
-            tracer.positionCount = 2;
-            tracer.SetPosition(0, from);
-            tracer.SetPosition(1, to);
-            tracerLeft = tracerDuration;
+            _traceLine.enabled = true;
+            _traceLine.positionCount = 2;
+            _traceLine.SetPosition(0, from);
+            _traceLine.SetPosition(1, to);
+            _tracerLeft = _tracerDuration;
         }
 
         private void FadeTracer()
         {
-            if (tracer == null || !tracer.enabled) return;
+            if (_traceLine == null || !_traceLine.enabled) return;
 
-            tracerLeft -= Time.deltaTime;
-            if (tracerLeft <= 0f) tracer.enabled = false;
+            _tracerLeft -= Time.deltaTime;
+            if (_tracerLeft <= 0f) _traceLine.enabled = false;
         }
 
         /// <summary>
@@ -172,16 +208,16 @@ namespace Turrets
         /// </summary>
         private void ApplyAccent()
         {
-            if (tracer != null)
+            if (_traceLine != null)
             {
-                tracer.startColor = Profile.Accent;
-                tracer.endColor = Profile.Accent;
+                _traceLine.startColor = Profile.Color;
+                _traceLine.endColor = Profile.Color;
             }
 
-            if (muzzleFlash != null)
+            if (_muzzleFlash != null)
             {
-                var main = muzzleFlash.main;
-                main.startColor = Profile.Accent;
+                var main = _muzzleFlash.main;
+                main.startColor = Profile.Color;
             }
         }
     }

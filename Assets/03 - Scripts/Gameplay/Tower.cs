@@ -13,8 +13,8 @@ namespace Turrets
         private TowerId id;
 
         [Header("Listes partagées")]
-        [SerializeField] private TowerSet standingTowers;
-        [SerializeField] private TowerIdSet destroyedTowers;
+        [SerializeField] private TowerSet _standingTowers;
+        [SerializeField] private TowerIdSet _destroyedTowers;
 
         [Header("Récompense")]
         [SerializeField, Tooltip("Le même asset que celui où les tourelles puisent pour recharger.")]
@@ -38,12 +38,12 @@ namespace Turrets
         // d'un FindObjectsByType, et les cibles apparues en cours de partie comptent.
         private void OnEnable()
         {
-            if (standingTowers != null) standingTowers.Add(this);
+            if (_standingTowers != null) _standingTowers.Add(this);
         }
 
         private void OnDisable()
         {
-            if (standingTowers != null) standingTowers.Remove(this);
+            if (_standingTowers != null) _standingTowers.Remove(this);
         }
 
         private void Start()
@@ -51,7 +51,7 @@ namespace Turrets
             health = maxHealth;
 
             // Déjà détruite avant de passer par la boutique ? On repart dans cet état.
-            if (destroyedTowers != null && id != null && destroyedTowers.Contains(id))
+            if (_destroyedTowers != null && id != null && _destroyedTowers.Contains(id))
             {
                 Collapse(playEffect: false);
             }
@@ -64,9 +64,9 @@ namespace Turrets
             health = Mathf.Max(0, health - amount);
             if (health > 0) return;
 
-            if (destroyedTowers != null && id != null)
+            if (_destroyedTowers != null && id != null)
             {
-                destroyedTowers.Add(id);
+                _destroyedTowers.Add(id);
             }
 
             // La cible verse l'or dans le même asset que celui où les tourelles

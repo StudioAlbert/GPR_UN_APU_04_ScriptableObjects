@@ -10,36 +10,36 @@ namespace Turrets
     public class TurretProfile : ScriptableObject
     {
         [Header("Identité")]
-        [SerializeField] private string displayName = "Tourelle";
-        [SerializeField] private Color accent = Color.white;
+        [SerializeField] private string _displayName = "Tourelle";
+        [SerializeField] private Color _color = Color.white;
 
         [Header("Tir")]
-        [SerializeField, Min(0.1f)] private float shotsPerSecond = 2f;
-        [SerializeField, Min(1)] private int damage = 10;
-        [SerializeField, Min(1f)] private float range = 40f;
+        [SerializeField, Min(0.1f)] private float _shootingRate = 2f;
+        [SerializeField, Min(1)] private int _damage = 10;
+        [SerializeField, Min(1f)] private float _range = 40f;
 
         [Header("Munitions")]
-        [SerializeField, Min(1)] private int magazineSize = 12;
-        [SerializeField, Min(0.1f)] private float reloadDuration = 1.5f;
-        [SerializeField, Min(0)] private int reloadCost = 5;
+        [SerializeField, Min(1)] private int _magazineSize = 12;
+        [SerializeField, Min(0.1f)] private float _reloadDuration = 1.5f;
+        [SerializeField, Min(0)] private int _reloadCost = 5;
 
         [Header("Achat")]
-        [SerializeField, Min(0)] private int upgradeCost = 40;
+        [SerializeField, Min(0)] private int _upgradeCost = 40;
 
-        public string DisplayName => displayName;
-        public Color Accent => accent;
+        public string DisplayName => _displayName;
+        public Color Color => _color;
 
         /// <summary>Délai entre deux tirs, déduit de la cadence.</summary>
-        public float ShotInterval => 1f / shotsPerSecond;
-        public float ShotsPerSecond => shotsPerSecond;
-        public int Damage => damage;
-        public float Range => range;
+        public float ShotInterval => 1f / _shootingRate;
+        public float ShootingRate => _shootingRate;
+        public int Damage => _damage;
+        public float Range => _range;
 
-        public int MagazineSize => magazineSize;
-        public float ReloadDuration => reloadDuration;
-        public int ReloadCost => reloadCost;
+        public int MagazineSize => _magazineSize;
+        public float ReloadDuration => _reloadDuration;
+        public int ReloadCost => _reloadCost;
 
         /// <summary>Prix payé dans la boutique pour passer à ce profil.</summary>
-        public int UpgradeCost => upgradeCost;
+        public int UpgradeCost => _upgradeCost;
     }
 }

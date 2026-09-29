@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa700b809b0517a45b4710e0ee9760cc, type: 3}
   m_Name: Tourelle Mk II
   m_EditorClassIdentifier: Assembly-CSharp::Turrets.TurretProfile
-  displayName: Tourelle Mk II
-  accent: {r: 0.97, g: 0.77, b: 0.3, a: 1}
-  shotsPerSecond: 3.5
-  damage: 18
-  range: 70
-  magazineSize: 20
-  reloadDuration: 1.2
-  reloadCost: 8
-  upgradeCost: 40
+  _displayName: MK II
+  _color: {r: 0.55306774, g: 0.83396226, b: 0.14318973, a: 1}
+  _shootingRate: 2.5
+  _damage: 3
+  _range: 40
+  _magazineSize: 8
+  _reloadDuration: 2
+  _reloadCost: 5
+  _upgradeCost: 40
