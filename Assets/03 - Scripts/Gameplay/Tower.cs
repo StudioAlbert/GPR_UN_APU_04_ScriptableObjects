@@ -1,8 +1,6 @@
-using System;
 using UnityEngine;
 #if UNITY_EDITOR
 using UnityEditor;
-using UnityEditor.SceneManagement;
 #endif
 
 namespace Turrets
@@ -13,11 +11,6 @@ namespace Turrets
     /// </summary>
     public class Tower : MonoBehaviour
     {
-        // L'objet de scène disparaît au changement de scène ; cette clé, sérialisée
-        // avec la scène, le retrouve. Remplie toute seule : rien à assigner à la main,
-        // rien à oublier. Repliée dans l'Inspector, visible en mode Debug.
-        [SerializeField, HideInInspector] private string _key;
-
         [Header("Listes partagées")] [SerializeField]
         private TowerSet _standingTowers;
 
@@ -74,13 +67,6 @@ namespace Turrets
         private void Start()
         {
             _state.Health = _maxHealth;
-
-            if (string.IsNullOrEmpty(_key))
-            {
-                Debug.LogWarning($"{name} : aucune clé, sa destruction ne survivra pas au changement de scène.", this);
-                return;
-            }
-
         }
 
         public void TakeDamage(int amount)
