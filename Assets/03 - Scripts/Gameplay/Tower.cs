@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 #if UNITY_EDITOR
 using UnityEditor;
@@ -17,42 +18,60 @@ namespace Turrets
         // rien à oublier. Repliée dans l'Inspector, visible en mode Debug.
         [SerializeField, HideInInspector] private string _key;
 
-        [Header("Listes partagées")]
-        [SerializeField] private TowerSet _standingTowers;
-        
-        [Header("Récompense")]
-        [SerializeField, Tooltip("Le même asset que celui où les tourelles puisent pour recharger.")]
+        [Header("Listes partagées")] [SerializeField]
+        private TowerSet _standingTowers;
+
+        [Header("Récompense")] [SerializeField, Tooltip("Le même asset que celui où les tourelles puisent pour recharger.")]
         private IntVariable _gold;
+
         [SerializeField, Min(0), Tooltip("Or versé à la destruction.")]
         private int _reward = 30;
 
-        [Header("Réglages")]
-        [SerializeField, Min(1)] private int _maxHealth = 60;
+        [Header("Réglages")] [SerializeField, Min(1)]
+        private int _maxHealth = 60;
+
         [SerializeField, Tooltip("Joué à la destruction ; détaché pour survivre à la disparition de la cible.")]
         private ParticleSystem _collapseEffect;
 
-        private int _health;
+        [Header("State")] [SerializeField] public TowerState _state;
 
-        public string Key => _key;
-        public int Health => _health;
         public int MaxHealth => _maxHealth;
-        public bool IsStanding => _health > 0;
+
+        private void OnValidate()
+        {
+            // if (_state == null)
+            // {
+            //     _state = ScriptableObject.CreateInstance<TowerState>();
+            //     AssetDatabase.CreateAsset(_state, $"Assets/08 - Settings/ScriptableObjects/TowerStates/{gameObject.name}.asset");
+            //     AssetDatabase.SaveAssets();
+            // }
+
+        }
 
         // La cible entre et sort de la liste toute seule : personne n'a besoin
         // d'un FindObjectsByType, et les cibles apparues en cours de partie comptent.
         private void OnEnable()
         {
-            if (_standingTowers != null) _standingTowers.Add(this);
+
+            // if (_state == null)
+            // {
+            //     _state = ScriptableObject.CreateInstance<TowerState>();
+            //     AssetDatabase.CreateAsset(_state, $"Assets/08 - Settings/ScriptableObjects/TowerStates/{gameObject.name}.asset");
+            //     AssetDatabase.SaveAssets();
+            // }
+
+            if (_standingTowers != null) _standingTowers.Add(_state);
+            if (_state.IsDead) Collapse(false);
         }
 
         private void OnDisable()
         {
-            if (_standingTowers != null) _standingTowers.Remove(this);
+            if (_standingTowers != null) _standingTowers.Remove(_state);
         }
 
         private void Start()
         {
-            _health = _maxHealth;
+            _state.Health = _maxHealth;
 
             if (string.IsNullOrEmpty(_key))
             {
@@ -60,24 +79,14 @@ namespace Turrets
                 return;
             }
 
-            // Déjà détruite avant de passer par la boutique ? On repart dans cet état.
-            // if (_destroyedTowers != null && _destroyedTowers.Contains(_key))
-            // {
-            //     Collapse(playEffect: false);
-            // }
         }
 
         public void TakeDamage(int amount)
         {
-            if (!IsStanding) return;
+            if (_state.IsDead) return;
 
-            _health = Mathf.Max(0, _health - amount);
-            if (_health > 0) return;
-
-            // if (_destroyedTowers != null && !string.IsNullOrEmpty(_key))
-            // {
-            //     _destroyedTowers.Add(_key);
-            // }
+            _state.Health = Mathf.Max(0, _state.Health - amount);
+            if (_state.Health > 0) return;
 
             // La cible verse l'or dans le même asset que celui où les tourelles
             // puisent pour recharger : ni l'une ni les autres ne se connaissent.
@@ -86,12 +95,13 @@ namespace Turrets
                 _gold.Add(_reward);
             }
 
-            Collapse(playEffect: true);
+            Collapse(true);
         }
 
         private void Collapse(bool playEffect)
         {
-            _health = 0;
+            _state.Health = 0;
+            _state.IsDead = true;
 
             if (playEffect && _collapseEffect != null)
             {
@@ -100,64 +110,33 @@ namespace Turrets
                 _collapseEffect.Play();
             }
 
-            gameObject.SetActive(false);   // OnDisable retire la cible de la liste.
+            gameObject.SetActive(false); // OnDisable retire la cible de la liste.
         }
 
 #if UNITY_EDITOR
-        /// <summary>
-        /// La clé n'est pas inventée : c'est l'identité que Unity utilise déjà pour
-        /// désigner cet objet — GUID de la scène, fileID de l'objet, et fileID de
-        /// l'instance de prefab. Recalculée à chaque validation, donc idempotente :
-        /// une copie reçoit la sienne d'office, sans avoir à traquer les doublons.
-        /// </summary>
-        /// <remarks>
-        /// <see cref="GlobalObjectId"/> n'existe que dans l'éditeur : c'est pour ça
-        /// que la clé est gravée dans la scène plutôt que lue au démarrage. Au
-        /// runtime, <c>GetInstanceID</c> serait la seule identité disponible, et elle
-        /// change d'une session à l'autre — elle ne survivrait pas au changement de scène.
-        /// </remarks>
-        private void OnValidate()
+        [ContextMenu("Créer l'état manquant")]
+        private void CreateMissingState()
         {
-            // Le prefab n'a pas d'identité de scène ; ses instances, si. Une clé
-            // posée sur l'asset serait partagée, donc fausse pour tout le monde.
-            if (PrefabUtility.IsPartOfPrefabAsset(this) || PrefabStageUtility.GetPrefabStage(gameObject) != null)
+            if (_state != null)
             {
-                if (string.IsNullOrEmpty(_key)) return;
-
-                _key = string.Empty;
-                EditorUtility.SetDirty(this);
+                Debug.Log($"{name} a déjà un état.", this);
                 return;
             }
 
-            Stamp(this);
-        }
-
-        /// <summary>Grave l'identité Unity de la cible dans sa clé.</summary>
-        private static void Stamp(Tower tower)
-        {
-            var id = GlobalObjectId.GetGlobalObjectIdSlow(tower);
-
-            // Scène jamais sauvegardée : l'identité n'est pas encore fixée, et
-            // écraser la clé maintenant la ferait changer à la sauvegarde.
-            if (id.identifierType == 0) return;
-
-            var key = id.ToString();
-            if (tower._key == key) return;
-
-            tower._key = key;
-            EditorUtility.SetDirty(tower);
-        }
-
-        [MenuItem("Turrets/Réassigner les clés des cibles")]
-        private static void RestampAll()
-        {
-            var towers = FindObjectsByType<Tower>(FindObjectsInactive.Include);
-            foreach (var tower in towers)
+            const string folder = "Assets/08 - Settings/ScriptableObjects/TowerStates";
+            if (!AssetDatabase.IsValidFolder(folder))
             {
-                Stamp(tower);
+                Debug.LogError($"Dossier absent : {folder}", this);
+                return;
             }
 
-            Debug.Log($"{towers.Length} clé(s) de cible réassignée(s).");
+            var state = ScriptableObject.CreateInstance<TowerState>();
+            AssetDatabase.CreateAsset(state, AssetDatabase.GenerateUniqueAssetPath($"{folder}/{name}.asset"));
+
+            Undo.RecordObject(this, "Créer l'état de la cible");
+            _state = state;
+            EditorUtility.SetDirty(this);
+            AssetDatabase.SaveAssets();
         }
 #endif
     }

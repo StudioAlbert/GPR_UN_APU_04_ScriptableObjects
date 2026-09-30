@@ -9,6 +9,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bcee2a4d220fe7b468eb6fb8d8569a6b, type: 3}
-  m_Name: Cibles debout
-  m_EditorClassIdentifier: Assembly-CSharp::Turrets.TowerSet
+  m_Script: {fileID: 11500000, guid: 3b3b55530727418d8fe89c69f7b0a7f5, type: 3}
+  m_Name: Cible 4
+  m_EditorClassIdentifier: Assembly-CSharp::Turrets.TowerState

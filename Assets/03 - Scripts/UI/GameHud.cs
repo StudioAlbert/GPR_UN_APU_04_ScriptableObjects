@@ -16,8 +16,7 @@ namespace Turrets
         [SerializeField] private IntVariable _gold;
         [SerializeField] private IntVariable _timeLeft;
         [SerializeField] private TowerSet _standingTowers;
-        [SerializeField] private DestroyedTowerKeys _destroyedTowers;
-
+        
         [Header("Ce que le HUD observe")]
         [SerializeField] private Turret[] _turrets;
         [SerializeField] private RunController _run;
@@ -119,12 +118,7 @@ namespace Turrets
             {
                 _standingLabel.text = _standingTowers.Count.ToString();
             }
-
-            if (_destroyedTowers != null && _destroyedLabel != null)
-            {
-                _destroyedLabel.text = _destroyedTowers.Count.ToString();
-            }
-
+            
             foreach (var row in _rows)
             {
                 RefreshAmmo(row);
@@ -132,10 +126,7 @@ namespace Turrets
 
             var isOver = _timeLeft != null && _timeLeft.Value <= 0;
             if (_overPanel != null) _overPanel.EnableInClassList("hidden", !isOver);
-            if (isOver && _overLine != null && _destroyedTowers != null)
-            {
-                _overLine.text = $"{_destroyedTowers.Count} cible(s) détruite(s).";
-            }
+            
         }
 
         private void RefreshAmmo(TurretRow row)

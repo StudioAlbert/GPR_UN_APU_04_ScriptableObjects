@@ -7,7 +7,7 @@ namespace Turrets
     /// <c>OnEnable</c> et s'en retire dans <c>OnDisable</c>.
     /// </summary>
     [CreateAssetMenu(menuName = "Turrets/Shared/Tower Set (debout)", fileName = "StandingTowers")]
-    public class TowerSet : RuntimeSet<Tower>
+    public class TowerSet : RuntimeSet<TowerState>
     {
     }
 }
