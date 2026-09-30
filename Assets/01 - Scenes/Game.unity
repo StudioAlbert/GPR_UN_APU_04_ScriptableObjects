@@ -146,7 +146,7 @@ PrefabInstance:
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
       propertyPath: _state
       value: 
-      objectReference: {fileID: 11400000, guid: 18f4166fa392c254f9cb8b7f97882ba1, type: 2}
+      objectReference: {fileID: 11400000, guid: c6630c13cbdc81f4fb6e1e6e14d875a2, type: 2}
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
       propertyPath: _standingTowers
       value: 
@@ -228,7 +228,7 @@ PrefabInstance:
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
       propertyPath: _state
       value: 
-      objectReference: {fileID: 11400000, guid: a3e9fa0a4aa6e564595ce44d96d7707c, type: 2}
+      objectReference: {fileID: 11400000, guid: 3d587f73756526d4f9fe2d072cbe6060, type: 2}
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
       propertyPath: _standingTowers
       value: 
@@ -399,7 +399,7 @@ PrefabInstance:
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
       propertyPath: _state
       value: 
-      objectReference: {fileID: 11400000, guid: 63eeca45f5a28f547bde60d607e3f721, type: 2}
+      objectReference: {fileID: 11400000, guid: e0d488055f4ca2d498cf62176acb230d, type: 2}
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
       propertyPath: _standingTowers
       value: 
@@ -871,7 +871,7 @@ PrefabInstance:
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
       propertyPath: _state
       value: 
-      objectReference: {fileID: 11400000, guid: 1e6ab03392272cd409d8d5aa0c002610, type: 2}
+      objectReference: {fileID: 11400000, guid: fb6a89fdd8e07704caebb3552f091e56, type: 2}
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
       propertyPath: _standingTowers
       value: 
@@ -1196,7 +1196,7 @@ PrefabInstance:
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
       propertyPath: _state
       value: 
-      objectReference: {fileID: 11400000, guid: f768be4657bb4cf409432827de768b44, type: 2}
+      objectReference: {fileID: 11400000, guid: 58f1aa4951204234e834877986cb217e, type: 2}
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
       propertyPath: _standingTowers
       value: 
@@ -1790,7 +1790,7 @@ PrefabInstance:
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
       propertyPath: _state
       value: 
-      objectReference: {fileID: 11400000, guid: 10cf6c0c9b24e5f48a118814a0351588, type: 2}
+      objectReference: {fileID: 11400000, guid: c30826f3befe9274695d93d8982757e8, type: 2}
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
       propertyPath: _standingTowers
       value: 
@@ -1961,6 +1961,7 @@ MonoBehaviour:
   _gold: {fileID: 11400000, guid: e96e2b0ba2123e546890e0194595d194, type: 2}
   _timeLeft: {fileID: 11400000, guid: 77e3751b60a0dbf41af6284547274c8b, type: 2}
   _gameSceneName: Game
+  _standingTowers: {fileID: 11400000, guid: 61b7cad23ffdde04f8dfb90fb8add713, type: 2}
 --- !u!114 &1994568410
 MonoBehaviour:
   m_ObjectHideFlags: 0
