@@ -105,13 +105,21 @@ namespace Turrets
 
 #if UNITY_EDITOR
         /// <summary>
-        /// La clé se remplit à l'ouverture de la scène et à chaque passage dans
-        /// l'Inspector. Deux pièges à éviter, d'où les deux cas ci-dessous.
+        /// La clé n'est pas inventée : c'est l'identité que Unity utilise déjà pour
+        /// désigner cet objet — GUID de la scène, fileID de l'objet, et fileID de
+        /// l'instance de prefab. Recalculée à chaque validation, donc idempotente :
+        /// une copie reçoit la sienne d'office, sans avoir à traquer les doublons.
         /// </summary>
+        /// <remarks>
+        /// <see cref="GlobalObjectId"/> n'existe que dans l'éditeur : c'est pour ça
+        /// que la clé est gravée dans la scène plutôt que lue au démarrage. Au
+        /// runtime, <c>GetInstanceID</c> serait la seule identité disponible, et elle
+        /// change d'une session à l'autre — elle ne survivrait pas au changement de scène.
+        /// </remarks>
         private void OnValidate()
         {
-            // 1. Le prefab ne porte pas de clé : partagée par toutes ses instances,
-            //    elle les confondrait. On la vide s'il en a hérité une.
+            // Le prefab n'a pas d'identité de scène ; ses instances, si. Une clé
+            // posée sur l'asset serait partagée, donc fausse pour tout le monde.
             if (PrefabUtility.IsPartOfPrefabAsset(this) || PrefabStageUtility.GetPrefabStage(gameObject) != null)
             {
                 if (string.IsNullOrEmpty(_key)) return;
@@ -121,22 +129,35 @@ namespace Turrets
                 return;
             }
 
-            // 2. Dupliquer une cible (Ctrl+D) copie aussi sa clé : il en faut une neuve.
-            if (string.IsNullOrEmpty(_key) || HasTwin())
-            {
-                _key = System.Guid.NewGuid().ToString("N");
-                EditorUtility.SetDirty(this);
-            }
+            Stamp(this);
         }
 
-        private bool HasTwin()
+        /// <summary>Grave l'identité Unity de la cible dans sa clé.</summary>
+        private static void Stamp(Tower tower)
         {
-            foreach (var other in FindObjectsByType<Tower>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            var id = GlobalObjectId.GetGlobalObjectIdSlow(tower);
+
+            // Scène jamais sauvegardée : l'identité n'est pas encore fixée, et
+            // écraser la clé maintenant la ferait changer à la sauvegarde.
+            if (id.identifierType == 0) return;
+
+            var key = id.ToString();
+            if (tower._key == key) return;
+
+            tower._key = key;
+            EditorUtility.SetDirty(tower);
+        }
+
+        [MenuItem("Turrets/Réassigner les clés des cibles")]
+        private static void RestampAll()
+        {
+            var towers = FindObjectsByType<Tower>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            foreach (var tower in towers)
             {
-                if (other != this && other._key == _key) return true;
+                Stamp(tower);
             }
 
-            return false;
+            Debug.Log($"{towers.Length} clé(s) de cible réassignée(s).");
         }
 #endif
     }
