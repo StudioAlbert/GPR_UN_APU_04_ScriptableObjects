@@ -151,7 +151,7 @@ namespace Turrets
         [MenuItem("Turrets/Réassigner les clés des cibles")]
         private static void RestampAll()
         {
-            var towers = FindObjectsByType<Tower>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            var towers = FindObjectsByType<Tower>(FindObjectsInactive.Include);
             foreach (var tower in towers)
             {
                 Stamp(tower);
