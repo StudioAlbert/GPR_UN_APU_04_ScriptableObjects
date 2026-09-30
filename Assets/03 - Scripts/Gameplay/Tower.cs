@@ -33,8 +33,10 @@ namespace Turrets
         [SerializeField, Tooltip("Joué à la destruction ; détaché pour survivre à la disparition de la cible.")]
         private ParticleSystem _collapseEffect;
 
-        [Header("State")] [SerializeField] public TowerState _state;
+        [Header("State")] [SerializeField]
+        private TowerState _state;
 
+        public TowerState State => _state;
         public int MaxHealth => _maxHealth;
 
         private void OnValidate()

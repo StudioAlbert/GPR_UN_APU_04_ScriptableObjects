@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -13,7 +14,12 @@ namespace Turrets
         [SerializeField] private IntVariable _timeLeft;
         [SerializeField] private string _gameSceneName = "Game";
         [SerializeField] private TowerSet _standingTowers;
-        
+
+        public void OnEnable()
+        {
+            //RestartRun();
+        }
+
         /// <summary>Repart de l'état réglé dans les assets, cibles comprises.</summary>
         public void RestartRun()
         {
@@ -21,7 +27,18 @@ namespace Turrets
             if (_timeLeft != null) _timeLeft.ResetToInitial();
             if (_standingTowers != null) _standingTowers.Clear();
 
-            SceneManager.LoadScene(_gameSceneName);
+            // Include : une cible morte s'est desactivee en tombant, et c'est
+            // precisement son etat qu'il faut remettre a zero.
+            var towers = FindObjectsByType<Tower>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            foreach (var tower in towers)
+            {
+                if (tower.State != null) tower.State.Reset();
+            }
+
+            if(SceneManager.GetActiveScene().name != _gameSceneName)
+            {
+                SceneManager.LoadScene(_gameSceneName);
+            }
         }
 
         public void GoToScene(string sceneName) => SceneManager.LoadScene(sceneName);

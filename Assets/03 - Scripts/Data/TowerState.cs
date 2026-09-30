@@ -19,6 +19,12 @@ namespace Turrets
             get => _isDead;
             set => _isDead = value;
         }
+
+        public void Reset()
+        {
+            _health = 0;
+            _isDead = false;
+        }
     }
     
 }
