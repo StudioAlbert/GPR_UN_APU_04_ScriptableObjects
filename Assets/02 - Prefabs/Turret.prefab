@@ -198,7 +198,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df263f1b773cb514183ff78c5370c671, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turrets.Turret
-  _mousePointer: {fileID: 0}
+  _clicker: {fileID: 0}
   _profile: {fileID: 0}
   _equipped: {fileID: 11400000, guid: 3f2d5954415205441855cc4163868509, type: 2}
   _gold: {fileID: 11400000, guid: e96e2b0ba2123e546890e0194595d194, type: 2}

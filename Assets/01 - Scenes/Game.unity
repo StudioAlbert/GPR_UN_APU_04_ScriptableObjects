@@ -132,29 +132,13 @@ PrefabInstance:
       value: Cible 2
       objectReference: {fileID: 0}
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: id
-      value: 
-      objectReference: {fileID: 11400000, guid: 0e9c78d987c759c48b26d258446a6473, type: 2}
-    - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: _id
-      value: 
-      objectReference: {fileID: 11400000, guid: 0e9c78d987c759c48b26d258446a6473, type: 2}
-    - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: gold
-      value: 
-      objectReference: {fileID: 11400000, guid: e96e2b0ba2123e546890e0194595d194, type: 2}
-    - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: standingTowers
-      value: 
-      objectReference: {fileID: 11400000, guid: 61b7cad23ffdde04f8dfb90fb8add713, type: 2}
+      propertyPath: _key
+      value: 7aeaef31198d4090ace84273c1086fd8
+      objectReference: {fileID: 0}
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
       propertyPath: _standingTowers
       value: 
       objectReference: {fileID: 11400000, guid: 61b7cad23ffdde04f8dfb90fb8add713, type: 2}
-    - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: destroyedTowers
-      value: 
-      objectReference: {fileID: 11400000, guid: 12f4578037dcf3e4db12e7478b334a6f, type: 2}
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
       propertyPath: _destroyedTowers
       value: 
@@ -222,29 +206,13 @@ PrefabInstance:
       value: Cible 1
       objectReference: {fileID: 0}
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: id
-      value: 
-      objectReference: {fileID: 11400000, guid: debf3098c30d49f458c8b10927792645, type: 2}
-    - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: _id
-      value: 
-      objectReference: {fileID: 11400000, guid: debf3098c30d49f458c8b10927792645, type: 2}
-    - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: gold
-      value: 
-      objectReference: {fileID: 11400000, guid: e96e2b0ba2123e546890e0194595d194, type: 2}
-    - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: standingTowers
-      value: 
-      objectReference: {fileID: 11400000, guid: 61b7cad23ffdde04f8dfb90fb8add713, type: 2}
+      propertyPath: _key
+      value: 43cf4adfc4314416912da9e3faa262ce
+      objectReference: {fileID: 0}
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
       propertyPath: _standingTowers
       value: 
       objectReference: {fileID: 11400000, guid: 61b7cad23ffdde04f8dfb90fb8add713, type: 2}
-    - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: destroyedTowers
-      value: 
-      objectReference: {fileID: 11400000, guid: 12f4578037dcf3e4db12e7478b334a6f, type: 2}
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
       propertyPath: _destroyedTowers
       value: 
@@ -363,10 +331,6 @@ PrefabInstance:
       propertyPath: _equipped
       value: 
       objectReference: {fileID: 0}
-    - target: {fileID: 8010615124139122045, guid: 891eb05e0ee4351419c492780b69f0dc, type: 3}
-      propertyPath: _mousePointer
-      value: 
-      objectReference: {fileID: 1994568412}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -401,29 +365,13 @@ PrefabInstance:
       value: Cible 5
       objectReference: {fileID: 0}
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: id
-      value: 
-      objectReference: {fileID: 11400000, guid: d36ddb9945e17b146b65a50506b8e880, type: 2}
-    - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: _id
-      value: 
-      objectReference: {fileID: 11400000, guid: d36ddb9945e17b146b65a50506b8e880, type: 2}
-    - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: gold
-      value: 
-      objectReference: {fileID: 11400000, guid: e96e2b0ba2123e546890e0194595d194, type: 2}
-    - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: standingTowers
-      value: 
-      objectReference: {fileID: 11400000, guid: 61b7cad23ffdde04f8dfb90fb8add713, type: 2}
+      propertyPath: _key
+      value: 3033c1cc47ab4fa48b0995654635bfb3
+      objectReference: {fileID: 0}
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
       propertyPath: _standingTowers
       value: 
       objectReference: {fileID: 11400000, guid: 61b7cad23ffdde04f8dfb90fb8add713, type: 2}
-    - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: destroyedTowers
-      value: 
-      objectReference: {fileID: 11400000, guid: 12f4578037dcf3e4db12e7478b334a6f, type: 2}
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
       propertyPath: _destroyedTowers
       value: 
@@ -877,29 +825,13 @@ PrefabInstance:
       value: Cible 6
       objectReference: {fileID: 0}
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: id
-      value: 
-      objectReference: {fileID: 11400000, guid: a157c7a0b33262f40bc92836b24af987, type: 2}
-    - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: _id
-      value: 
-      objectReference: {fileID: 11400000, guid: a157c7a0b33262f40bc92836b24af987, type: 2}
-    - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: gold
-      value: 
-      objectReference: {fileID: 11400000, guid: e96e2b0ba2123e546890e0194595d194, type: 2}
-    - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: standingTowers
-      value: 
-      objectReference: {fileID: 11400000, guid: 61b7cad23ffdde04f8dfb90fb8add713, type: 2}
+      propertyPath: _key
+      value: c00b36b0894d430d8574fb8c288fd53e
+      objectReference: {fileID: 0}
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
       propertyPath: _standingTowers
       value: 
       objectReference: {fileID: 11400000, guid: 61b7cad23ffdde04f8dfb90fb8add713, type: 2}
-    - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: destroyedTowers
-      value: 
-      objectReference: {fileID: 11400000, guid: 12f4578037dcf3e4db12e7478b334a6f, type: 2}
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
       propertyPath: _destroyedTowers
       value: 
@@ -1206,29 +1138,13 @@ PrefabInstance:
       value: Cible 3
       objectReference: {fileID: 0}
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: id
-      value: 
-      objectReference: {fileID: 11400000, guid: afabff2061e80084c94cb746fe54031c, type: 2}
-    - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: _id
-      value: 
-      objectReference: {fileID: 11400000, guid: afabff2061e80084c94cb746fe54031c, type: 2}
-    - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: gold
-      value: 
-      objectReference: {fileID: 11400000, guid: e96e2b0ba2123e546890e0194595d194, type: 2}
-    - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: standingTowers
-      value: 
-      objectReference: {fileID: 11400000, guid: 61b7cad23ffdde04f8dfb90fb8add713, type: 2}
+      propertyPath: _key
+      value: bcdf8786163c47af8fdc8704fe0c67ac
+      objectReference: {fileID: 0}
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
       propertyPath: _standingTowers
       value: 
       objectReference: {fileID: 11400000, guid: 61b7cad23ffdde04f8dfb90fb8add713, type: 2}
-    - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: destroyedTowers
-      value: 
-      objectReference: {fileID: 11400000, guid: 12f4578037dcf3e4db12e7478b334a6f, type: 2}
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
       propertyPath: _destroyedTowers
       value: 
@@ -1708,10 +1624,6 @@ PrefabInstance:
       propertyPath: _equipped
       value: 
       objectReference: {fileID: 0}
-    - target: {fileID: 8010615124139122045, guid: 891eb05e0ee4351419c492780b69f0dc, type: 3}
-      propertyPath: _mousePointer
-      value: 
-      objectReference: {fileID: 1994568412}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1808,29 +1720,13 @@ PrefabInstance:
       value: Cible 4
       objectReference: {fileID: 0}
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: id
-      value: 
-      objectReference: {fileID: 11400000, guid: c04ae8344420ff544a91fb1e55dd108c, type: 2}
-    - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: _id
-      value: 
-      objectReference: {fileID: 11400000, guid: c04ae8344420ff544a91fb1e55dd108c, type: 2}
-    - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: gold
-      value: 
-      objectReference: {fileID: 11400000, guid: e96e2b0ba2123e546890e0194595d194, type: 2}
-    - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: standingTowers
-      value: 
-      objectReference: {fileID: 11400000, guid: 61b7cad23ffdde04f8dfb90fb8add713, type: 2}
+      propertyPath: _key
+      value: 1aecc3cede3c4ecb9fa5436aafb80cb4
+      objectReference: {fileID: 0}
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
       propertyPath: _standingTowers
       value: 
       objectReference: {fileID: 11400000, guid: 61b7cad23ffdde04f8dfb90fb8add713, type: 2}
-    - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
-      propertyPath: destroyedTowers
-      value: 
-      objectReference: {fileID: 11400000, guid: 12f4578037dcf3e4db12e7478b334a6f, type: 2}
     - target: {fileID: 5208715424653418080, guid: 047339d57431dd0479f451accdc898be, type: 3}
       propertyPath: _destroyedTowers
       value: 
@@ -1915,10 +1811,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec2b5d272d818be4f8eedbe2ffdb535b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turrets.GameHud
-  _gold: {fileID: 0}
-  _timeLeft: {fileID: 0}
-  _standingTowers: {fileID: 0}
-  _destroyedTowers: {fileID: 0}
+  _gold: {fileID: 11400000, guid: e96e2b0ba2123e546890e0194595d194, type: 2}
+  _timeLeft: {fileID: 11400000, guid: 77e3751b60a0dbf41af6284547274c8b, type: 2}
+  _standingTowers: {fileID: 11400000, guid: 61b7cad23ffdde04f8dfb90fb8add713, type: 2}
+  _destroyedTowers: {fileID: 11400000, guid: 12f4578037dcf3e4db12e7478b334a6f, type: 2}
   _turrets:
   - {fileID: 287115845}
   - {fileID: 2074703651}
@@ -2039,7 +1935,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c5c75e2777effef45b5b57ad50d87b96, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MousePointer
+  m_EditorClassIdentifier: Assembly-CSharp::Clicker
   _pointerFeedback: {fileID: 974086357}
 --- !u!1001 &2074703649
 PrefabInstance:
@@ -2109,10 +2005,6 @@ PrefabInstance:
       propertyPath: _equipped
       value: 
       objectReference: {fileID: 0}
-    - target: {fileID: 8010615124139122045, guid: 891eb05e0ee4351419c492780b69f0dc, type: 3}
-      propertyPath: _mousePointer
-      value: 
-      objectReference: {fileID: 1994568412}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

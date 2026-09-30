@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25d3b31ad51fe4749b17eb851bc8763a, type: 3}
   m_Name: Or
   m_EditorClassIdentifier: Assembly-CSharp::Turrets.IntVariable
-  initialValue: 100
-  minimum: 0
+  _initialValue: 100
+  _minimum: 0

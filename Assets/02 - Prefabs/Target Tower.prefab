@@ -4964,13 +4964,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec6888302f0215548bb039b14c1eb9ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turrets.Tower
-  id: {fileID: 0}
-  standingTowers: {fileID: 0}
-  destroyedTowers: {fileID: 0}
-  gold: {fileID: 11400000, guid: e96e2b0ba2123e546890e0194595d194, type: 2}
-  reward: 30
-  maxHealth: 60
-  collapseEffect: {fileID: 3241330952869148876}
+  _key: 
+  _standingTowers: {fileID: 0}
+  _destroyedTowers: {fileID: 0}
+  _gold: {fileID: 11400000, guid: e96e2b0ba2123e546890e0194595d194, type: 2}
+  _reward: 30
+  _maxHealth: 60
+  _collapseEffect: {fileID: 3241330952869148876}
 --- !u!1001 &1583260206290958273
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -16,7 +16,7 @@ namespace Turrets
         [SerializeField] private IntVariable _gold;
         [SerializeField] private IntVariable _timeLeft;
         [SerializeField] private TowerSet _standingTowers;
-        [SerializeField] private TowerIdSet _destroyedTowers;
+        [SerializeField] private DestroyedTowerKeys _destroyedTowers;
 
         [Header("Ce que le HUD observe")]
         [SerializeField] private Turret[] _turrets;

@@ -10,7 +10,7 @@ namespace Turrets
     /// <remarks>
     /// La classe est générique et abstraite : Unity ne sait créer un asset que
     /// depuis une classe concrète, d'où <see cref="TowerSet"/> et
-    /// <see cref="TowerIdSet"/> qui n'ajoutent rien d'autre qu'un nom.
+    /// <see cref="DestroyedTowerKeys"/> qui n'ajoutent rien d'autre qu'un nom.
     /// </remarks>
     public abstract class RuntimeSet<T> : ScriptableObject
     {

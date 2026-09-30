@@ -14,7 +14,6 @@ namespace Turrets
         [Header("Modèle — les assets partagés")]
         [SerializeField] private IntVariable _gold;
         [SerializeField] private IntVariable _timeLeft;
-        [SerializeField] private TowerIdSet _destroyedTowers;
         [SerializeField] private TurretProfileVariable _equipped;
 
         [Header("Catalogue")]
@@ -24,7 +23,6 @@ namespace Turrets
 
         private Label _goldLabel;
         private Label _timeLabel;
-        private Label _destroyedLabel;
         private Label _equippedLabel;
         private Label _offerLabel;
         private Label _noteLabel;
@@ -35,7 +33,6 @@ namespace Turrets
 
             _goldLabel = root.Q<Label>("gold");
             _timeLabel = root.Q<Label>("time");
-            _destroyedLabel = root.Q<Label>("destroyed");
             _equippedLabel = root.Q<Label>("equipped");
             _offerLabel = root.Q<Label>("offer");
             _noteLabel = root.Q<Label>("note");
@@ -81,10 +78,6 @@ namespace Turrets
         {
             if (_gold != null && _goldLabel != null) _goldLabel.text = _gold.Value.ToString();
             if (_timeLeft != null && _timeLabel != null) _timeLabel.text = _timeLeft.Value.ToString();
-            if (_destroyedTowers != null && _destroyedLabel != null)
-            {
-                _destroyedLabel.text = _destroyedTowers.Count.ToString();
-            }
 
             if (_equippedLabel != null && _equipped != null && _equipped.Value != null)
             {

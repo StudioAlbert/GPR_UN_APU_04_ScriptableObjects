@@ -9,6 +9,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 58d9875cd6370e94ba45ec4d5b964491, type: 3}
+  m_Script: {fileID: 11500000, guid: b802daffbcf241528b3175720d6a1f0c, type: 3}
   m_Name: Cibles detruites
-  m_EditorClassIdentifier: Assembly-CSharp::Turrets.TowerIdSet
+  m_EditorClassIdentifier: Assembly-CSharp::Turrets.DestroyedTowerKeys
