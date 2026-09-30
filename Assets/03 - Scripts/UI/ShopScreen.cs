@@ -21,9 +21,6 @@ namespace Turrets
         [SerializeField, Tooltip("Les profils dans l'ordre, du niveau 1 au dernier.")]
         private TurretProfile[] _ladder;
 
-        [Header("Navigation")]
-        [SerializeField] private RunController _run;
-        [SerializeField] private string _gameSceneName = "Game";
 
         private Label _goldLabel;
         private Label _timeLabel;
@@ -31,7 +28,6 @@ namespace Turrets
         private Label _equippedLabel;
         private Label _offerLabel;
         private Label _noteLabel;
-        private Button _buyButton;
 
         private void OnEnable()
         {
@@ -43,12 +39,6 @@ namespace Turrets
             _equippedLabel = root.Q<Label>("equipped");
             _offerLabel = root.Q<Label>("offer");
             _noteLabel = root.Q<Label>("note");
-
-            _buyButton = root.Q<Button>("buy");
-            if (_buyButton != null) _buyButton.clicked += Buy;
-
-            var back = root.Q<Button>("back");
-            if (back != null) back.clicked += () => _run?.GoToScene(_gameSceneName);
 
             Refresh();
         }
@@ -114,10 +104,6 @@ namespace Turrets
                     : "Dernier profil déjà équipé.";
             }
 
-            if (_buyButton != null)
-            {
-                _buyButton.SetEnabled(next != null && _gold != null && _gold.Value >= next.UpgradeCost);
-            }
         }
     }
 }

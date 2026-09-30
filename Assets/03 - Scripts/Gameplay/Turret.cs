@@ -12,13 +12,13 @@ namespace Turrets
     public class Turret : MonoBehaviour
     {
         [Header("References")] [SerializeField]
-        MousePointer _mousePointer;
+        Clicker _clicker;
 
         [Header("Profil")] [SerializeField, Tooltip("Le profil posé dans l'Inspector.")]
         private TurretProfile _profile;
 
-        [SerializeField, Tooltip("Optionnel : si renseigné, le profil acheté en boutique l'emporte.")]
-        private TurretProfileVariable _equipped;
+        // [SerializeField, Tooltip("Optionnel : si renseigné, le profil acheté en boutique l'emporte.")]
+        // private TurretProfileVariable _equipped;
 
         [Header("Données partagées")] [SerializeField, Tooltip("L'or, débité à chaque rechargement.")]
         private IntVariable _gold;
@@ -49,15 +49,14 @@ namespace Turrets
         private Coroutine _startShootCoroutine;
 
         /// <summary>Le profil qui fait foi : celui de la boutique s'il existe, sinon celui de l'Inspector.</summary>
-        public TurretProfile Profile => _equipped != null && _equipped.Value != null ? _equipped.Value : _profile;
+        public TurretProfile Profile => _profile;
 
         public int Ammo => _ammo;
-        public int MagazineSize => Profile != null ? Profile.MagazineSize : 0;
+        public int MagazineSize => _profile != null ? _profile.MagazineSize : 0;
         public bool IsReloading => _reloadLeft > 0f;
 
         /// <summary>Chargeur vide et or insuffisant : la tourelle est muette.</summary>
-        public bool IsOutOfGold => _ammo == 0 && !IsReloading && Profile != null
-                                   && _gold != null && _gold.Value < Profile.ReloadCost;
+        //public bool IsOutOfGold => _gold != null && _gold.Value < _profile.ReloadCost;
 
         private void Awake()
         {
@@ -67,7 +66,7 @@ namespace Turrets
 
         private void Start()
         {
-            if (Profile == null)
+            if (_profile == null)
             {
                 Debug.LogError($"{name} : aucun profil de tourelle assigné.", this);
                 enabled = false;
@@ -79,7 +78,7 @@ namespace Turrets
             }
 
             _startShootCoroutine = null;
-            _ammo = Profile.MagazineSize;
+            _ammo = _profile.MagazineSize;
             ApplyAccent();
         }
 
@@ -90,16 +89,15 @@ namespace Turrets
 
             if (IsRunOver) return;
 
-            if (_mousePointer.Touched)
+            if (_clicker.LeftButtonPressed && !IsReloading && _ammo > 0)
                 StartShootCoroutine();
             else
                 StopShootCoroutine();
             
             if (IsReloading)
             {
-                StopShootCoroutine();
                 _reloadLeft -= Time.deltaTime;
-                if (_reloadLeft <= 0f) _ammo = Profile.MagazineSize;
+                if (_reloadLeft <= 0f) _ammo = _profile.MagazineSize;
                 return;
             }
 
@@ -122,7 +120,10 @@ namespace Turrets
 
         private void StartShootCoroutine()
         {
-            if(_startShootCoroutine  == null) _startShootCoroutine = StartCoroutine(Shoot_CO());
+            if(_startShootCoroutine == null)
+            {
+                _startShootCoroutine = StartCoroutine(Shoot_CO());
+            }
         }
 
         private bool IsRunOver => _timeLeft != null && _timeLeft.Value <= 0;
@@ -130,10 +131,10 @@ namespace Turrets
         /// <summary>Le pointeur est projeté sur le plan horizontal de la tête.</summary>
         private void AimAtPointer()
         {
-            if (_head == null || _mousePointer == null) return;
-            if (!_mousePointer.Touched) return;
+            if (_head == null || _clicker == null) return;
+            if (!_clicker.Touched) return;
 
-            var flat = _mousePointer.PointerPosition - _head.position;
+            var flat = _clicker.PointerPosition - _head.position;
             flat.y = 0f;
             if (flat.sqrMagnitude < 0.0001f) return;
 
@@ -147,7 +148,7 @@ namespace Turrets
             {
                 Shoot();
                 Debug.Log("Shooooooooooooooooooooooooooot...................");
-                yield return new WaitForSeconds(Profile.ShotInterval);
+                yield return new WaitForSeconds(_profile.ShotInterval);
             }
         }
 
@@ -158,16 +159,16 @@ namespace Turrets
 
             var origin = _muzzle != null ? _muzzle.position : transform.position;
             var direction = _muzzle != null ? _muzzle.forward : transform.forward;
-            var end = origin + direction * Profile.Range;
+            var end = origin + direction * _profile.Range;
 
-            if (Physics.Raycast(origin, direction, out var hit, Profile.Range, _hittable))
+            if (Physics.Raycast(origin, direction, out var hit, _profile.Range, _hittable))
             {
                 end = hit.point;
 
                 var tower = hit.collider.GetComponentInParent<Tower>();
                 if (tower != null)
                 {
-                    tower.TakeDamage(Profile.Damage);
+                    tower.TakeDamage(_profile.Damage);
                 }
             }
 
@@ -177,10 +178,10 @@ namespace Turrets
 
         private void TryStartReload()
         {
-            if (_gold == null || Profile == null) return;
-            if (!_gold.TrySpend(Profile.ReloadCost)) return; // Pas d'or, pas de munitions.
+            if (_gold == null || _profile == null) return;
+            if (!_gold.TrySpend(_profile.ReloadCost)) return; // Pas d'or, pas de munitions.
 
-            _reloadLeft = Profile.ReloadDuration;
+            _reloadLeft = _profile.ReloadDuration;
         }
 
         private void ShowTracer(Vector3 from, Vector3 to)
@@ -210,14 +211,14 @@ namespace Turrets
         {
             if (_traceLine != null)
             {
-                _traceLine.startColor = Profile.Color;
-                _traceLine.endColor = Profile.Color;
+                _traceLine.startColor = _profile.Color;
+                _traceLine.endColor = _profile.Color;
             }
 
-            if (_muzzleFlash != null)
+            if (_muzzleFlash != null) 
             {
                 var main = _muzzleFlash.main;
-                main.startColor = Profile.Color;
+                main.startColor = _profile.Color;
             }
         }
     }

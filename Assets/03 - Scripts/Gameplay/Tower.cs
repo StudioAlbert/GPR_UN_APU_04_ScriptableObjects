@@ -10,7 +10,7 @@ namespace Turrets
     {
         [Header("Identité partagée")]
         [SerializeField, Tooltip("L'asset qui identifie cette cible d'une scène à l'autre.")]
-        private TowerId id;
+        private TowerId _id;
 
         [Header("Listes partagées")]
         [SerializeField] private TowerSet _standingTowers;
@@ -18,21 +18,21 @@ namespace Turrets
 
         [Header("Récompense")]
         [SerializeField, Tooltip("Le même asset que celui où les tourelles puisent pour recharger.")]
-        private IntVariable gold;
+        private IntVariable _gold;
         [SerializeField, Min(0), Tooltip("Or versé à la destruction.")]
-        private int reward = 30;
+        private int _reward = 30;
 
         [Header("Réglages")]
-        [SerializeField, Min(1)] private int maxHealth = 60;
+        [SerializeField, Min(1)] private int _maxHealth = 60;
         [SerializeField, Tooltip("Joué à la destruction ; détaché pour survivre à la disparition de la cible.")]
-        private ParticleSystem collapseEffect;
+        private ParticleSystem _collapseEffect;
 
-        private int health;
+        private int _health;
 
-        public TowerId Id => id;
-        public int Health => health;
-        public int MaxHealth => maxHealth;
-        public bool IsStanding => health > 0;
+        public TowerId Id => _id;
+        public int Health => _health;
+        public int MaxHealth => _maxHealth;
+        public bool IsStanding => _health > 0;
 
         // La cible entre et sort de la liste toute seule : personne n'a besoin
         // d'un FindObjectsByType, et les cibles apparues en cours de partie comptent.
@@ -48,10 +48,10 @@ namespace Turrets
 
         private void Start()
         {
-            health = maxHealth;
+            _health = _maxHealth;
 
             // Déjà détruite avant de passer par la boutique ? On repart dans cet état.
-            if (_destroyedTowers != null && id != null && _destroyedTowers.Contains(id))
+            if (_destroyedTowers != null && _id != null && _destroyedTowers.Contains(_id))
             {
                 Collapse(playEffect: false);
             }
@@ -61,19 +61,19 @@ namespace Turrets
         {
             if (!IsStanding) return;
 
-            health = Mathf.Max(0, health - amount);
-            if (health > 0) return;
+            _health = Mathf.Max(0, _health - amount);
+            if (_health > 0) return;
 
-            if (_destroyedTowers != null && id != null)
+            if (_destroyedTowers != null && _id != null)
             {
-                _destroyedTowers.Add(id);
+                _destroyedTowers.Add(_id);
             }
 
             // La cible verse l'or dans le même asset que celui où les tourelles
             // puisent pour recharger : ni l'une ni les autres ne se connaissent.
-            if (gold != null)
+            if (_gold != null)
             {
-                gold.Add(reward);
+                _gold.Add(_reward);
             }
 
             Collapse(playEffect: true);
@@ -81,13 +81,13 @@ namespace Turrets
 
         private void Collapse(bool playEffect)
         {
-            health = 0;
+            _health = 0;
 
-            if (playEffect && collapseEffect != null)
+            if (playEffect && _collapseEffect != null)
             {
                 // Détaché avant de désactiver la cible, sinon l'effet s'éteint avec elle.
-                collapseEffect.transform.SetParent(null, worldPositionStays: true);
-                collapseEffect.Play();
+                _collapseEffect.transform.SetParent(null, worldPositionStays: true);
+                _collapseEffect.Play();
             }
 
             gameObject.SetActive(false);   // OnDisable retire la cible de la liste.

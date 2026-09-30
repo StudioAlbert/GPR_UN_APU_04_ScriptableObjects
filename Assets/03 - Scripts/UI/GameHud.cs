@@ -13,24 +13,24 @@ namespace Turrets
     public class GameHud : MonoBehaviour
     {
         [Header("Modèle — les assets partagés")]
-        [SerializeField] private IntVariable gold;
-        [SerializeField] private IntVariable timeLeft;
-        [SerializeField] private TowerSet standingTowers;
-        [SerializeField] private TowerIdSet destroyedTowers;
+        [SerializeField] private IntVariable _gold;
+        [SerializeField] private IntVariable _timeLeft;
+        [SerializeField] private TowerSet _standingTowers;
+        [SerializeField] private TowerIdSet _destroyedTowers;
 
         [Header("Ce que le HUD observe")]
-        [SerializeField] private Turret[] turrets;
-        [SerializeField] private RunController run;
-        [SerializeField] private string shopSceneName = "Shop";
-        [SerializeField, Min(1)] private int urgentBelowSeconds = 10;
+        [SerializeField] private Turret[] _turrets;
+        [SerializeField] private RunController _run;
+        [SerializeField] private string _shopSceneName = "Shop";
+        [SerializeField, Min(1)] private int _urgentBelowSeconds = 10;
 
-        private Label goldLabel;
-        private Label timeLabel;
-        private Label standingLabel;
-        private Label destroyedLabel;
-        private VisualElement overPanel;
-        private Label overLine;
-        private readonly List<TurretRow> rows = new();
+        private Label _goldLabel;
+        private Label _timeLabel;
+        private Label _standingLabel;
+        private Label _destroyedLabel;
+        private VisualElement _overPanel;
+        private Label _overLine;
+        private readonly List<TurretRow> _rows = new();
 
         /// <summary>Une ligne d'interface par tourelle, construite une fois.</summary>
         private readonly struct TurretRow
@@ -49,22 +49,22 @@ namespace Turrets
         {
             var root = GetComponent<UIDocument>().rootVisualElement;
 
-            goldLabel = root.Q<Label>("gold");
-            timeLabel = root.Q<Label>("time");
-            standingLabel = root.Q<Label>("standing");
-            destroyedLabel = root.Q<Label>("destroyed");
-            overPanel = root.Q<VisualElement>("over");
-            overLine = root.Q<Label>("over-line");
+            _goldLabel = root.Q<Label>("gold");
+            _timeLabel = root.Q<Label>("time");
+            _standingLabel = root.Q<Label>("standing");
+            _destroyedLabel = root.Q<Label>("destroyed");
+            _overPanel = root.Q<VisualElement>("over");
+            _overLine = root.Q<Label>("over-line");
 
             BuildTurretRows(root.Q<VisualElement>("turrets"));
 
             var shop = root.Q<Button>("shop");
-            if (shop != null) shop.clicked += () => run?.GoToScene(shopSceneName);
+            if (shop != null) shop.clicked += () => _run?.GoToScene(_shopSceneName);
 
             foreach (var name in new[] { "restart", "over-restart" })
             {
                 var button = root.Q<Button>(name);
-                if (button != null) button.clicked += () => run?.RestartRun();
+                if (button != null) button.clicked += () => _run?.RestartRun();
             }
 
             Refresh();
@@ -72,11 +72,11 @@ namespace Turrets
 
         private void BuildTurretRows(VisualElement holder)
         {
-            rows.Clear();
+            _rows.Clear();
             if (holder == null) return;
 
             holder.Clear();
-            foreach (var turret in turrets)
+            foreach (var turret in _turrets)
             {
                 if (turret == null || turret.Profile == null) continue;
 
@@ -97,7 +97,7 @@ namespace Turrets
                 row.Add(ammo);
 
                 holder.Add(row);
-                rows.Add(new TurretRow(turret, ammo));
+                _rows.Add(new TurretRow(turret, ammo));
             }
         }
 
@@ -107,43 +107,43 @@ namespace Turrets
 
         private void Refresh()
         {
-            if (gold != null && goldLabel != null) goldLabel.text = gold.Value.ToString();
+            if (_gold != null && _goldLabel != null) _goldLabel.text = _gold.Value.ToString();
 
-            if (timeLeft != null && timeLabel != null)
+            if (_timeLeft != null && _timeLabel != null)
             {
-                timeLabel.text = timeLeft.Value.ToString();
-                timeLabel.EnableInClassList("stat__value--urgent", timeLeft.Value <= urgentBelowSeconds);
+                _timeLabel.text = _timeLeft.Value.ToString();
+                _timeLabel.EnableInClassList("stat__value--urgent", _timeLeft.Value <= _urgentBelowSeconds);
             }
 
-            if (standingTowers != null && standingLabel != null)
+            if (_standingTowers != null && _standingLabel != null)
             {
-                standingLabel.text = standingTowers.Count.ToString();
+                _standingLabel.text = _standingTowers.Count.ToString();
             }
 
-            if (destroyedTowers != null && destroyedLabel != null)
+            if (_destroyedTowers != null && _destroyedLabel != null)
             {
-                destroyedLabel.text = destroyedTowers.Count.ToString();
+                _destroyedLabel.text = _destroyedTowers.Count.ToString();
             }
 
-            foreach (var row in rows)
+            foreach (var row in _rows)
             {
                 RefreshAmmo(row);
             }
 
-            var isOver = timeLeft != null && timeLeft.Value <= 0;
-            if (overPanel != null) overPanel.EnableInClassList("hidden", !isOver);
-            if (isOver && overLine != null && destroyedTowers != null)
+            var isOver = _timeLeft != null && _timeLeft.Value <= 0;
+            if (_overPanel != null) _overPanel.EnableInClassList("hidden", !isOver);
+            if (isOver && _overLine != null && _destroyedTowers != null)
             {
-                overLine.text = $"{destroyedTowers.Count} cible(s) détruite(s).";
+                _overLine.text = $"{_destroyedTowers.Count} cible(s) détruite(s).";
             }
         }
 
-        private static void RefreshAmmo(TurretRow row)
+        private void RefreshAmmo(TurretRow row)
         {
             if (row.Ammo == null) return;
 
             var reloading = row.Turret.IsReloading;
-            var broke = row.Turret.IsOutOfGold;
+            var broke = _gold != null && _gold.Value < row.Turret.Profile.ReloadCost;
 
             row.Ammo.text = reloading ? "rechargement…"
                 : broke ? "plus d'or"
