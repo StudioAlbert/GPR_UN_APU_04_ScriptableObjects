@@ -20,8 +20,6 @@ namespace Turrets
         [SerializeField, Min(0), Tooltip("Or versé à la destruction.")]
         private int _reward = 30;
 
-        [Header("Réglages")] [SerializeField, Min(1)]
-        private int _maxHealth = 60;
 
         [SerializeField, Tooltip("Joué à la destruction ; détaché pour survivre à la disparition de la cible.")]
         private ParticleSystem _collapseEffect;
@@ -30,7 +28,6 @@ namespace Turrets
         private TowerState _state;
 
         public TowerState State => _state;
-        public int MaxHealth => _maxHealth;
 
         private void OnValidate()
         {
@@ -63,12 +60,7 @@ namespace Turrets
         {
             if (_standingTowers != null) _standingTowers.Remove(_state);
         }
-
-        private void Start()
-        {
-            _state.Health = _maxHealth;
-        }
-
+        
         public void TakeDamage(int amount)
         {
             if (_state.IsDead) return;

@@ -7,7 +7,10 @@ namespace Turrets
     {
         private int _health;
         private bool _isDead;
-
+        
+        [Header("Réglages")] [SerializeField, Min(1)]
+        private int _maxHealth = 60;
+        
         public int Health
         {
             get => _health;
@@ -22,9 +25,14 @@ namespace Turrets
 
         public void Reset()
         {
-            _health = 0;
+            _health = _maxHealth;
             _isDead = false;
         }
+
+        // Appelé au chargement de l'asset (et à chaque rechargement de domaine,
+        // donc à l'entrée en Play mode) : la cible ne démarre jamais à zéro PV,
+        // ce qui la faisait tomber au premier impact en versant sa prime.
+        private void OnEnable() => Reset();
     }
     
 }

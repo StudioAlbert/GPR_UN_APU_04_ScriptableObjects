@@ -17,16 +17,9 @@ public class ShopButtons : MonoBehaviour
         
         var root = GetComponent<UIDocument>().rootVisualElement;
         
-        _buyButton = root.Q<Button>("buy");
-        // if (_buyButton != null) _buyButton.clicked += Buy;
-
         var back = root.Q<Button>("back");
         if (back != null) back.clicked += () => _run?.GoToScene(_gameSceneName);
         
     }
 
-    private void Buy()
-    {
-        throw new NotImplementedException();
-    }
 }
