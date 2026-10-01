@@ -11,8 +11,9 @@ namespace Turrets
     /// </summary>
     public class Tower : MonoBehaviour
     {
-        [Header("Listes partagées")] [SerializeField]
-        private TowerSet _standingTowers;
+        [Header("Listes partagées")]
+        [SerializeField] private TowerSet _standingTowers;
+        [SerializeField] private TowerSet _allTowers;
 
         [Header("Récompense")] [SerializeField, Tooltip("Le même asset que celui où les tourelles puisent pour recharger.")]
         private IntVariable _gold;
@@ -53,6 +54,7 @@ namespace Turrets
             // }
 
             if (_standingTowers != null) _standingTowers.Add(_state);
+            if (_allTowers != null) _allTowers.Add(_state);
             if (_state.IsDead) Collapse(false);
         }
 

@@ -23,7 +23,6 @@ namespace Turrets
             if (_timeLeft != null) _timeLeft.ResetToInitial();
             if (_standingTowers != null) _standingTowers.Clear();
             
-            
             // Include : une cible morte s'est desactivee en tombant, et c'est
             // precisement son etat qu'il faut remettre a zero.
             var towers = FindObjectsByType<Tower>(FindObjectsInactive.Include, FindObjectsSortMode.None);

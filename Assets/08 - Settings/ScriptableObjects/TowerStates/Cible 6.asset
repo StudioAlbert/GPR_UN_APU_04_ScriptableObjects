@@ -12,3 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b3b55530727418d8fe89c69f7b0a7f5, type: 3}
   m_Name: Cible 6
   m_EditorClassIdentifier: Assembly-CSharp::Turrets.TowerState
+  MaxHealth: 60
+  Health: 60
+  IsDead: 0
