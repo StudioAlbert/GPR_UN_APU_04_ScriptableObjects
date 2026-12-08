@@ -147,7 +147,6 @@ namespace Turrets
             while (true)
             {
                 Shoot();
-                Debug.Log("Shooooooooooooooooooooooooooot...................");
                 yield return new WaitForSeconds(_profile.ShotInterval);
             }
         }

@@ -1962,7 +1962,6 @@ MonoBehaviour:
   _timeLeft: {fileID: 11400000, guid: 77e3751b60a0dbf41af6284547274c8b, type: 2}
   _gameSceneName: Game
   _standingTowers: {fileID: 11400000, guid: 61b7cad23ffdde04f8dfb90fb8add713, type: 2}
-  _allTowers: {fileID: 11400000, guid: 88bb67ca37968c942b7c75594e405dfc, type: 2}
 --- !u!114 &1994568410
 MonoBehaviour:
   m_ObjectHideFlags: 0
